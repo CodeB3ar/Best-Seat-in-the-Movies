@@ -4,8 +4,6 @@ An interactive explainer about where to sit in a cinema. Made for the [Hack Club
 
 ![The Distance page, with the first-person view, floor plan and objectives checklist](docs/screenshot.png)
 
-This copy is a demo that opens at about 50% progress: The Sides page is done and 8 of the 15 objectives are complete (53%).
-
 You walk into a cinema and choose where to sit. The explainer has seven short pages, one at a time. A checklist shows the objectives and ticks them off as you go. You move on with the Move down button.
 
 ## What you can do
@@ -17,22 +15,6 @@ You walk into a cinema and choose where to sit. The explainer has seven short pa
 - **The Maths:** answer four questions to build the calculation behind 45°.
 - **Is 45° a rule?:** compare the target with the THX, UNIC and SMPTE recommendations on a ruler.
 - **Your Seat:** pick a free seat, book it and read its ticket. The map shows heat colours and marks the best free seat with a star.
-
-## Run it
-
-```bash
-npm install
-npm run dev
-```
-
-Build and preview the production site:
-
-```bash
-npm run build
-npm run preview
-```
-
-Deploy to Vercel as a Vite site, or publish `dist` to GitHub Pages. `vite.config.js` uses `base: './'`, so it works under a project path.
 
 ## How the room works
 
@@ -46,14 +28,6 @@ The viewing angle from a seat is `atan((4.8 + x) / z) + atan((4.8 − x) / z)`, 
 The seat score goes from 0 to 100. It combines closeness to 45° with closeness to the centre line. Green is 90 or more, pale green 75 or more, yellow 50 or more, and red below that. The score is a custom measure, not an industry standard. In the fixed seating plan, the best free seat is row 6, one seat right of centre: 44.2°, 2.7° off-centre, score 92.
 
 On the centre line, 45° is about 11.6 m back, or roughly 1.2 screen widths. A 12 m screen at 18 m and a 6 m screen at 9 m both fill 36.9°.
-
-## Artwork and text
-
-All drawings, sprites and room textures are PNG files in `src/assets/art/`. The favicon is `public/favicon.png`. The hand-drawn wobble comes from two SVG filters in `src/App.jsx`, applied with CSS to the PNGs.
-
-The first-person view uses three PNG room textures as four planes in a CSS 3D box that follows the camera. A canvas layer on top places the PNG film screen, PNG chair sprites and the dashed 45° frame made from PNG dashes. The other SVG drawings keep only invisible tap areas and text labels in code.
-
-All reader-facing text is in `src/copy.js`. Text between `**` marks shows in bold.
 
 ## Project layout
 

@@ -14,18 +14,9 @@ import { copy } from './copy.js';
 // Don't reorder these, the stage numbers are hardcoded below.
 const SECTIONS = ['intro', 'guess', 'distance', 'sides', 'maths', 'rule', 'book'];
 
-// This demo copy starts part-way through, with 8 of the 15 objectives done (53%).
-const START_STAGE = 4; // The Sides
-const START_PROGRESS = {
-  intro: [true, true, true],
-  guess: [true, true],
-  distance: [true],
-  sides: [true, true],
-};
-
 export default function App() {
-  const [stage, setStage] = useState(START_STAGE);
-  const [progress, setProgress] = useState(START_PROGRESS);
+  const [stage, setStage] = useState(0);
+  const [progress, setProgress] = useState({});
   const panelRef = useRef(null);
 
   // Keep the latest checklist state for the section that is open.
@@ -49,12 +40,6 @@ export default function App() {
   const items = id
     ? copy.objectives[id].map((text, i) => ({ text, done: !!(progress[id] && progress[id][i]) }))
     : [];
-  const totalObjectives = SECTIONS.reduce((n, key) => n + copy.objectives[key].length, 0);
-  const doneObjectives = Object.values(progress).reduce(
-    (n, flags) => n + flags.filter(Boolean).length,
-    0,
-  );
-  const overall = Math.round((doneObjectives / totalObjectives) * 100);
 
   const sections = {
     intro: (
@@ -148,8 +133,6 @@ export default function App() {
             <Checklist
               title={copy.objectives.title}
               step={copy.objectives.step(stage, SECTIONS.length)}
-              progress={overall}
-              progressLabel={copy.objectives.progress(overall)}
               items={items}
             />
           </aside>

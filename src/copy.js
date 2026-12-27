@@ -22,7 +22,6 @@ export const copy = {
   objectives: {
     title: 'Objectives',
     step: (n, total) => `Step ${n} of ${total}`,
-    progress: (pct) => `${pct}% done`,
     intro: ['Look at the front row', 'Then the middle row', 'Then the back row'],
     guess: [
       'Guess which screen looks bigger',

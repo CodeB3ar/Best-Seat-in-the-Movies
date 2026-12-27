@@ -152,30 +152,6 @@ section {
   text-align: center;
 }
 
-.checklist .progress {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 10px;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.checklist .progress-track {
-  flex: 1;
-  height: 8px;
-  overflow: hidden;
-  background: #fff;
-  border: 2px solid var(--ink);
-  border-radius: 6px;
-}
-
-.checklist .progress-track i {
-  display: block;
-  height: 100%;
-  background: var(--cyan);
-}
-
 .checklist h2 {
   font-size: 28px;
   margin: 0 0 10px;
@@ -977,11 +953,6 @@ a {
     margin-bottom: 0;
     font-size: 12px;
     text-align: left;
-  }
-
-  .checklist .progress {
-    margin-bottom: 6px;
-    font-size: 12px;
   }
 
   .checklist h2 {

@@ -13,7 +13,7 @@ const START = { x: 0, z: 11.6 }; // 45° on the centre line
 
 export default function Sides({ onProgress, onNext, nextLabel }) {
   const [pos, setPos] = useState(START);
-  const [stage, setStage] = useState(2); // demo copy: both Sides goals already done
+  const [stage, setStage] = useState(0);
   const nextRef = useRef(null);
 
   const ratio = lopsided(pos.x, pos.z);
