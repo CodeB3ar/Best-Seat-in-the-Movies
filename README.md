@@ -16,6 +16,17 @@ You walk into a cinema and choose where to sit. The explainer has seven short pa
 - **Is 45° a rule?:** compare the target with the THX, UNIC and SMPTE recommendations on a ruler.
 - **Your Seat:** pick a free seat, book it and read its ticket. The map shows heat colours and marks the best free seat with a star.
 
+## Run it
+
+You need [Node.js](https://nodejs.org) 18 or newer. Run these commands in the project folder:
+
+```
+npm install
+npm run dev
+```
+
+Then open the local link that the terminal prints. To make the site files, run `npm run build`. The files go in `dist/`.
+
 ## How the room works
 
 - 8 rows of 19 seats, 152 in total. Rows are 1.2 m apart and seats are 0.55 m apart.
@@ -42,6 +53,12 @@ On the centre line, 45° is about 11.6 m back, or roughly 1.2 screen widths. A 1
 - `src/assets/art/`, `public/favicon.png`: PNG artwork and favicon.
 - `docs/screenshot.png`: the screenshot above.
 - `DESIGN.md`: design notes.
+
+## Built with
+
+- React and Vite. I did not write these libraries.
+- My own code in `src/`.
+- My own PNG artwork in `src/assets/art/` and `public/favicon.png`. I drew each picture myself.
 
 ## Sources
 
