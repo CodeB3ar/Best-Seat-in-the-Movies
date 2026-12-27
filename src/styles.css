@@ -1,0 +1,1144 @@
+/* Tokens. Keep in sync with PALETTE in src/model.js and DESIGN.md. */
+:root {
+  --ink: #333333;
+  --paper: #ffffff;
+  --cyan: #22b5c9;
+  --link: #0b7d8f;
+  --win: #1b7a3d;
+  --muted: #666666;
+  --hover: #e8f8fa;
+  --panel: #fff8e1;
+  --gold: #ffc53d;
+  --red: #ef6a5a;
+  --pale: #a9dcae;
+  --hand: "Patrick Hand", "Comic Neue", "Segoe Print", cursive;
+  --body: "Lato", "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 19px/1.7 var(--body);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+header,
+section {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+header {
+  padding-top: 8px;
+  padding-bottom: 4px;
+}
+
+section {
+  padding-top: 12px;
+  padding-bottom: 22px;
+}
+
+/* Screen 1: the title screen, centered on any screen. */
+.title-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.title-inner {
+  margin: auto 0;
+  width: 100%;
+}
+
+.start {
+  text-align: center;
+  margin: 18px 0 0;
+}
+
+.btn.play-btn {
+  font-size: 34px;
+  padding: 8px 42px;
+}
+
+.title-screen .credits {
+  max-width: 560px;
+  margin: 26px auto 0;
+  padding: 0 20px;
+  text-align: center;
+}
+
+/* Content screens: checklist on the left, content on the right on wide screens. */
+.stage {
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 960px); /* 280 for the checklist, the rest for the page */
+  gap: 32px;
+  justify-content: center;
+  padding: 24px 20px;
+}
+
+.side {
+  align-self: center;
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+}
+
+.panel {
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  outline: none;
+}
+
+.panel > section {
+  margin: auto;
+  flex: none;
+  width: 100%;
+  max-width: 700px;
+  padding: 8px 20px 16px;
+}
+
+.panel > #distance,
+.panel > #sides {
+  max-width: 960px;
+}
+
+.panel,
+.side,
+.seats {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.panel::-webkit-scrollbar,
+.side::-webkit-scrollbar,
+.seats::-webkit-scrollbar {
+  display: none;
+}
+
+/* Objectives checklist */
+/* don't touch the border-radius, finally looks hand-drawn */
+.checklist {
+  border: 3px solid var(--ink);
+  border-radius: 22px 10px 26px 12px / 12px 24px 10px 20px;
+  background: var(--panel);
+  padding: 14px 16px 16px;
+}
+
+.checklist .step {
+  margin: 0 0 2px;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.checklist .progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.checklist .progress-track {
+  flex: 1;
+  height: 8px;
+  overflow: hidden;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+}
+
+.checklist .progress-track i {
+  display: block;
+  height: 100%;
+  background: var(--cyan);
+}
+
+.checklist h2 {
+  font-size: 28px;
+  margin: 0 0 10px;
+}
+
+.checklist ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.obj {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.obj .tick {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border: 2.5px solid var(--ink);
+  border-radius: 7px 5px 8px 4px / 5px 8px 4px 7px;
+  font: 19px/1 var(--hand);
+  color: var(--ink);
+}
+
+.obj.now {
+  font-weight: 700;
+}
+
+.obj.done {
+  color: var(--muted);
+}
+
+.obj.done .tick {
+  background: var(--pale);
+}
+
+.obj.done .txt {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+.credits {
+  margin: 12px 6px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.credits summary {
+  cursor: pointer;
+  font-family: var(--hand);
+  font-size: 19px;
+  color: var(--ink);
+  text-align: center;
+}
+
+.credits p {
+  margin: 6px 0 0;
+  line-height: 1.5;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--hand);
+  font-weight: 400;
+  text-align: center;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(42px, 8vw, 64px);
+  margin: 24px 0 0;
+}
+
+h2 {
+  font-size: 38px;
+  margin: 18px 0 10px;
+}
+
+h3 {
+  font-size: 27px;
+  margin: 24px 0 8px;
+}
+
+p {
+  margin: 0 0 18px;
+}
+
+.puzzle {
+  white-space: pre-line;
+}
+
+a {
+  color: var(--link);
+}
+
+.center {
+  text-align: center;
+}
+
+/* Hand-drawn guide line under a row pick or screen part */
+.guide {
+  color: var(--ink);
+  font-weight: 700;
+  margin: 6px 0 0;
+}
+
+.row-in {
+  animation: rowIn 260ms ease-out;
+}
+
+@keyframes rowIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Shared drawings and controls */
+.strip {
+  display: block;
+  width: 100%;
+  max-width: 700px;
+  height: 64px;
+  object-fit: contain;
+  margin: 12px auto;
+}
+
+.doodle {
+  display: block;
+  width: 56px;
+  height: 64px;
+  object-fit: contain;
+  margin: 4px auto -12px;
+}
+
+.dia {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 14px;
+  user-select: none;
+}
+
+.dia .lab {
+  paint-order: stroke; /* <-- halo so labels stay readable over the red screen */
+  stroke: #fff;
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+
+.plan {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  margin: 0 auto;
+  border: 3px solid var(--ink);
+  border-radius: 22px 10px 26px 12px / 12px 24px 10px 20px;
+  user-select: none;
+}
+
+.plan text,
+.dia text {
+  font: 18px var(--hand);
+  fill: var(--ink);
+}
+
+.plan text {
+  font-size: 20px;
+}
+
+.view {
+  position: relative;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 18px 8px 22px 10px / 10px 22px 8px 18px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.view canvas {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+}
+
+/* Room shell: a CSS 3D box with PNG wall, floor and side-wall textures. */
+.room3d {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.room-world {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  transform-style: preserve-3d;
+}
+
+.room-plane {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  backface-visibility: visible;
+  background: center / 100% 100% no-repeat;
+}
+
+.room-back {
+  width: 1400px;
+  height: 700px;
+  background-image: url("./assets/art/view-backwall.png");
+  transform: translate3d(-700px, -440px, 0px);
+}
+
+.room-floor {
+  width: 1400px;
+  height: 2200px;
+  background-image: url("./assets/art/view-floor.png");
+  transform: translate3d(-700px, 260px, 0px) rotateX(90deg);
+}
+
+.room-side {
+  width: 2200px;
+  height: 700px;
+  background-image: url("./assets/art/view-sidewall.png");
+}
+
+.room-left {
+  transform: translate3d(-700px, -440px, 0px) rotateY(-90deg);
+}
+
+.room-right {
+  transform: translate3d(700px, -440px, 0px) rotateY(-90deg);
+}
+
+.book-view {
+  max-width: 400px;
+  margin: 0 auto 12px;
+}
+
+.btn {
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 255px 14px 225px 14px / 14px 225px 14px 255px;
+  padding: 5px 16px;
+  font: 21px var(--hand);
+}
+
+.btn:hover {
+  background: var(--hover);
+}
+
+.btn[aria-pressed="true"] {
+  background: var(--cyan);
+}
+
+.btn.wrong {
+  border-color: #c0392b;
+  background: #fff0ec;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.next {
+  margin: 14px 0 0;
+  text-align: center;
+}
+
+.grab {
+  cursor: grab;
+  touch-action: none;
+}
+
+.grab:active {
+  cursor: grabbing;
+}
+
+.grab:focus {
+  outline: none;
+}
+
+.grab .ring-focus {
+  opacity: 0;
+}
+
+.grab:focus-visible .ring {
+  opacity: 0;
+}
+
+.grab:focus-visible .ring-focus {
+  opacity: 1;
+}
+
+/* Arrows that bob around the plan dot when it is still. */
+.nudge {
+  pointer-events: none;
+}
+
+.nudge.up {
+  animation: nudgeUp 1.2s ease-in-out infinite;
+}
+
+.nudge.down {
+  animation: nudgeDown 1.2s ease-in-out infinite;
+}
+
+.nudge.left {
+  animation: nudgeLeft 1.2s ease-in-out infinite;
+}
+
+.nudge.right {
+  animation: nudgeRight 1.2s ease-in-out infinite;
+}
+
+@keyframes nudgeUp {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes nudgeDown {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@keyframes nudgeLeft {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-5px);
+  }
+}
+
+@keyframes nudgeRight {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+
+.hint {
+  font-size: 15px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.readout {
+  text-align: center;
+}
+
+.readout b {
+  color: var(--link);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.status {
+  text-align: center;
+  min-height: 3.4em;
+}
+
+.status.win {
+  color: var(--win);
+}
+
+.check {
+  scroll-margin-top: 8px;
+}
+
+/* Parts of a cinema */
+.part {
+  cursor: pointer;
+  outline: none;
+}
+
+.part .hit {
+  fill: transparent;
+}
+
+#partText {
+  text-align: center;
+  min-height: 3.4em;
+  margin-bottom: 0;
+}
+
+/* Distance and Sides: the view and words on the left, the floor plan on the right */
+.play {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px; /* 236px squeezed the drag area */
+  column-gap: 24px;
+  align-items: start;
+}
+
+.play .view {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.play .plan-wrap {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.play .plan {
+  max-width: 320px;
+}
+
+.play .say {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.play .say p {
+  margin-bottom: 8px;
+}
+
+/* Maths box */
+.box {
+  border: 3px dashed var(--ink);
+  border-radius: 30px 12px 34px 14px / 14px 32px 12px 28px;
+  padding: 4px 20px 16px;
+  margin: 24px 0;
+  scroll-margin-top: 8px;
+}
+
+.box h3 {
+  margin: 14px 0 6px;
+}
+
+.box h3:focus {
+  outline: none;
+}
+
+.box p {
+  margin-bottom: 12px;
+}
+
+.box .ask {
+  margin-bottom: 10px;
+}
+
+.box .opts {
+  margin-bottom: 8px;
+}
+
+.box .status {
+  min-height: 1.7em;
+  margin-bottom: 0;
+}
+
+.sum {
+  font: clamp(20px, 3.6vw, 25px)/1.5 var(--hand);
+  text-align: center;
+  min-height: 3em;
+}
+
+.ruler {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 12px;
+}
+
+.orgs {
+  margin: 0 0 18px;
+  padding-left: 24px;
+}
+
+.orgs li {
+  margin-bottom: 10px;
+}
+
+.orgs li::marker {
+  color: var(--red);
+}
+
+/* Seat map */
+/* old ticket had a box-shadow, took it out, flat looks better */
+.seats {
+  overflow-x: auto;
+  padding: 6px 2px 10px;
+}
+
+.grid {
+  min-width: 560px; /* 19 seats plus the row number column, don't shrink this on desktop */
+  display: grid;
+  grid-template-columns: 22px repeat(19, 1fr);
+  gap: 5px;
+  align-items: center;
+}
+
+.grid i {
+  font-style: normal;
+  font-size: 13px;
+  text-align: center;
+}
+
+.seat {
+  aspect-ratio: 1;
+  padding: 0;
+  position: relative;
+  font-size: 14px;
+  line-height: 1;
+  background: center / 100% 100% no-repeat;
+  border: 0;
+  border-radius: 4px;
+  outline-offset: 0;
+}
+
+.seat:disabled {
+  cursor: not-allowed;
+}
+
+.seat[aria-pressed="true"] {
+  outline: 3px dashed var(--ink);
+}
+
+.seat.best::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  top: -4px;
+  background: url("./assets/art/star.png") center / 15px 15px no-repeat;
+}
+
+.bar {
+  display: block;
+  width: 80%;
+  height: 12px;
+  object-fit: fill;
+  filter: url(#wobble);
+  margin: 0 auto 6px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 16px;
+  font-size: 14px;
+}
+
+.legend em {
+  font-style: normal;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.legend s {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  background: center / contain no-repeat;
+}
+
+.ticket {
+  border: 3px solid var(--ink);
+  border-radius: 14px 30px 12px 26px / 26px 12px 30px 14px;
+  padding: 14px 24px 16px;
+  margin: 0 auto 18px;
+  width: 100%;
+  max-width: 560px;
+  background: var(--panel);
+  font-family: var(--hand);
+  font-size: 21px;
+  line-height: 1.5;
+  text-align: left;
+  animation: pop 240ms ease-out;
+}
+
+.ticket-title {
+  margin: 0;
+  font-size: 31px;
+  text-align: center;
+}
+
+.ticket-seat {
+  margin: -2px 0 0;
+  text-align: center;
+  font-size: 0.95em;
+}
+
+.ticket-line {
+  border-top: 2px dashed var(--ink);
+  opacity: 0.4;
+  margin: 8px 0 10px;
+}
+
+.ticket-score {
+  white-space: nowrap;
+}
+
+.ticket dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 4px 18px;
+  margin: 0;
+}
+
+.ticket dd {
+  margin: 0;
+  text-align: right;
+}
+
+#book .status {
+  min-height: 0;
+}
+
+.score {
+  font-size: 54px;
+  line-height: 1;
+}
+
+/* One drawing style everywhere: ink outlines, flat colour, a slight wobble. */
+.dia,
+.plan,
+.ruler,
+.doodle,
+.strip,
+.view canvas,
+.room3d,
+.grid,
+.legend s {
+  filter: url(#wobble);
+}
+
+/* 👇 wobble-soft wins over the rule above, that's on purpose */
+.dia,
+.plan,
+.ruler {
+  filter: url(#wobble-soft);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 1001px) {
+  #maths .doodle {
+    height: 48px;
+    margin: 2px auto -14px;
+  }
+
+  #maths h2 {
+    margin: 6px 0;
+  }
+
+  #maths > p {
+    margin-bottom: 10px;
+  }
+
+  #maths .box {
+    margin: 10px 0;
+    padding: 2px 20px 10px;
+  }
+
+  #maths .box h3 {
+    margin: 10px 0 4px;
+  }
+
+  #maths .box p {
+    margin-bottom: 10px;
+  }
+
+  #maths .box .dia {
+    max-width: 500px;
+    margin: 0 auto 8px;
+  }
+
+  #maths .box .ask {
+    margin-bottom: 8px;
+  }
+
+  #maths .sum {
+    min-height: 1.5em;
+    margin-bottom: 8px;
+  }
+
+  #maths .box .status {
+    min-height: 1.7em;
+    margin-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Narrow screens: content scrolls above a checklist docked at the bottom. */
+@media (max-width: 1000px) {
+  .stage {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+  }
+
+  .panel {
+    order: 1;
+    flex: 1 1 auto;
+  }
+
+  .panel > section {
+    padding: 8px 20px 12px;
+  }
+
+  .side {
+    order: 2;
+    align-self: stretch;
+    flex: none;
+    max-height: 42vh;
+    max-height: 42dvh;
+    padding: 6px 16px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: var(--panel);
+    border-top: 3px solid var(--ink);
+  }
+
+  .checklist {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    padding: 0;
+  }
+
+  .checklist .step {
+    margin-bottom: 0;
+    font-size: 12px;
+    text-align: left;
+  }
+
+  .checklist .progress {
+    margin-bottom: 6px;
+    font-size: 12px;
+  }
+
+  .checklist h2 {
+    font-size: 21px;
+    margin: 0 0 4px;
+    text-align: left;
+  }
+
+  .checklist ul {
+    gap: 4px;
+  }
+
+  .obj {
+    font-size: 14px;
+    line-height: 1.35;
+    gap: 8px;
+  }
+
+  .obj .tick {
+    width: 18px;
+    height: 18px;
+    border-width: 2px;
+    font-size: 15px;
+  }
+
+  .credits {
+    margin: 4px 0 0;
+    font-size: 12px;
+  }
+
+  .credits summary {
+    font-size: 16px;
+    text-align: left;
+  }
+}
+
+@media (max-width: 720px) {
+  .play {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .play .view {
+    order: 1;
+    width: 100%;
+  }
+
+  .play .plan-wrap {
+    order: 2;
+    width: 100%;
+  }
+
+  .play .say {
+    order: 3;
+    width: 100%;
+  }
+
+  .play .plan {
+    max-width: 230px;
+  }
+}
+
+/* Phones: show the centre of the room so the whole seat map fits without sideways scrolling. */
+@media (max-width: 600px) {
+  .grid {
+    min-width: 0;
+    grid-template-columns: 16px repeat(9, 1fr);
+    gap: 4px;
+  }
+
+  .seat.outer {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  body {
+    font-size: 17px;
+  }
+
+  .ticket {
+    padding: 12px 16px 14px;
+    font-size: 19px;
+  }
+
+  .ticket-title {
+    font-size: 27px;
+  }
+
+  .score {
+    font-size: 42px;
+  }
+
+  h2 {
+    font-size: 34px;
+  }
+
+  .dia text {
+    font-size: 27px;
+  }
+
+  .intro-map {
+    height: 220px;
+  }
+
+  .plan text {
+    font-size: 24px;
+  }
+
+  /* Keep each Maths question and its options inside the space above the checklist. */
+  .box {
+    margin: 12px 0;
+    padding: 2px 14px 10px;
+  }
+
+  .box h3 {
+    font-size: 24px;
+    margin: 10px 0 4px;
+  }
+
+  .box p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+
+  .box .sum {
+    font-size: 20px;
+    line-height: 1.35;
+    min-height: 0;
+    margin-bottom: 8px;
+  }
+
+  .box .ask {
+    margin-bottom: 8px;
+  }
+
+  .box .opts {
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .box .opts .btn {
+    font-size: 19px;
+    padding: 3px 12px;
+  }
+
+  .box .status {
+    font-size: 15px;
+    min-height: 3.4em;
+  }
+
+  .book-view {
+    max-width: 100%;
+  }
+
+  #partText {
+    min-height: 4.2em;
+  }
+}
